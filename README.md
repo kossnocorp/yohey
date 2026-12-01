@@ -11,9 +11,9 @@ without opening the menu. A checkmark means the option is on; selecting it
 toggles the option and closes the menu. Background checks are scheduled around potential reminders.
 Brightness may dim earlier; macOS does not report that deadline here.
 When an app such as Amphetamine prevents idle display sleep, the Option-click view shows
-**Kept awake**. Display-based reminders pause until the last app
-releases its hold, then resume using current idle time. A separate screen-saver
-lock deadline still counts down.
+**Kept awake**. Estimated lock reminders pause until the last app releases
+its hold, then resume using current idle time. If the screen saver actually
+starts or the display turns off, Yohey uses that event to time the password delay.
 
 By default Yohey chimes 60, 30 and 10 seconds before the estimated **password lock**.
 In Preferences you can set the first reminder (15 seconds to 10 minutes before

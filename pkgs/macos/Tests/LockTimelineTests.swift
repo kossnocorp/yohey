@@ -28,6 +28,19 @@ final class LockTimelineTests: XCTestCase {
         XCTAssertFalse(timeline.displayIsOff)
     }
 
+    func testMeetingHoldSuppressesEstimatedSaverDeadlineUntilObserved() {
+        var timeline = LockTimeline()
+        func deadline(_ time: Double, held: Bool) -> Double? {
+            timeline.limit(now: time, idle: time, display: 600, saver: 120,
+                           delay: .seconds(30), displayHeldAwake: held)
+        }
+        XCTAssertNil(deadline(100, held: true))
+        XCTAssertEqual(deadline(100, held: false), 150)
+        XCTAssertNil(deadline(160, held: true))
+        timeline.begin(.screenSaver, now: 165)
+        XCTAssertEqual(deadline(170, held: true), 195)
+    }
+
     func testSysadminctlStatuses() {
         XCTAssertEqual(PasswordDelay(status: "sysadminctl[123] screenLock delay is 300 seconds\n"), .seconds(300))
         XCTAssertEqual(PasswordDelay(status: "screenLock delay is immediate"), .seconds(0))

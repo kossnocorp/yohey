@@ -503,7 +503,8 @@ private final class Monitor: NSObject, ObservableObject {
         let display = power == .unknown ? nil : Double(power == .adapter ? adapterMinutes : batteryMinutes) * 60
         let normal = timeline.limit(now: now, idle: idle,
                                        display: display, saver: saverSeconds, delay: delay)
-        let held = timeline.limit(now: now, idle: idle, display: nil, saver: saverSeconds, delay: delay)
+        let held = timeline.limit(now: now, idle: idle, display: display, saver: saverSeconds,
+                                  delay: delay, displayHeldAwake: true)
         let candidates = [normal, held].compactMap { $0 }
         if canRemind {
             for limit in candidates {

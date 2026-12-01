@@ -17,12 +17,13 @@ struct LockTimeline {
 
     /// `limit` is expressed in seconds from the last input, like WarningSchedule.
     mutating func limit(now: Double, idle: Double, display: Double?, saver: Double?,
-                        delay: PasswordDelay) -> Double? {
+                        delay: PasswordDelay, displayHeldAwake: Bool = false) -> Double? {
         // Input after an observed transition ends that idle cycle, even if
         // the corresponding wake/stop notification hasn't arrived yet.
         if let started, now - idle > started + 0.1 { self = Self() }
         guard case .seconds(let grace) = delay else { return nil }
         if let started { return idle + Double(grace) - (now - started) }
+        guard !displayHeldAwake else { return nil }
         return [display, saver].compactMap { $0 }.filter { $0 > 0 }.min().map { $0 + Double(grace) }
     }
 }
